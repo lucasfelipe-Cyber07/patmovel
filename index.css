@@ -1,0 +1,362 @@
+
+  
+ header{
+   width: 100%;
+   font-family:"Montserrat", sans-serif; ;
+}
+
+:root {
+  --fundo: #0d0620;          
+  --fundo-card: #1a0b3b;     
+  --roxo-menu: #6a1b9a;      
+  --roxo-neon: #b44cff;      
+  --lilas: #d9a8ff;
+  --texto: #f3e9ff;
+  --texto-suave: #bfa8de;
+  --borda: #3d2270;
+  --roxo: #a855f7;
+  --rosa: #d946ef;
+  --lilas: #e9d5ff;''
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(180, 76, 255, 0.25), transparent 45%),
+    var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--lilas);
+}
+
+.topo {
+  background: var(--roxo-menu);
+  box-shadow: 0 2px 14px rgba(180, 76, 255, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 72px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  background: rgba(20, 5, 45, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 4px 24px rgba(168, 85, 247, 0.25);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+
+.logo { 
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: #fff;
+  margin-right: clamp(48px, 7vw, 104px); 
+  display: block;
+  width: 100%;
+  
+}
+.logo span { color: rgba(217, 70, 239, .7); } 
+.logo img { 
+  height: 44px; display: block; 
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  white-space: nowrap;
+  position: relative;
+  padding: 8px 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .25s, text-shadow .25s;
+  color: white;
+}
+
+
+.links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--roxo), var(--rosa));
+  box-shadow: 0 0 8px var(--rosa);
+  transition: width .25s;
+}
+.links a:not(.btn):hover,
+.links a.ativo {
+  color: var(--lilas);
+  text-shadow: 0 0 10px rgba(217, 70, 239, .7);
+}
+.links a:not(.btn):hover::after,
+.links a.ativo::after { width: 100%; }
+
+.links a:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+ .logo { 
+  font-size: 34px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  
+  text-decoration: none;
+  color: #fff;
+  margin-right: clamp(48px, 7vw, 104px); 
+  display: block;
+  width: 100%;
+  
+}
+.logo span { color: rgba(217, 70, 239, .7); } 
+.logo img { 
+  height: 44px; display: block; 
+}
+
+
+.titulo {
+    color: black;
+    font-size: 24px;
+    margin: 0;  
+}
+    
+.secao {
+  position: relative;
+  padding: clamp(56px, 9vw, 96px) 20px;
+  
+}
+
+#sobre {
+  background: linear-gradient(180deg, #0b0218 0%, #1b0a3f 100%);
+  
+}
+
+.secao.alt {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(217, 70, 239, .28), transparent 60%),
+    linear-gradient(180deg, #1b0a3f 0%, #4c1d95 70%, #6b21a8 100%);
+     background:linear-gradient(#1b0a3f, #4c1d95, #6b21a8)
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+
+}
+
+
+h2 {
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 36px;
+  background: linear-gradient(90deg, #fff, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+ 
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--roxo), var(--rosa));
+  box-shadow: 0 0 12px rgba(217, 70, 239, .6);
+}
+
+.texto {
+  font-size: 20px;
+  max-width: 720px;
+  margin: 0 auto 18px;
+  color: white;
+}
+
+.destaque {
+  font-size: clamp(20px, 3vw, 24px);
+  font-weight: 500;
+  color: purple;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.6;
+color: white;
+}
+
+
+.logo2{
+text-align: center;
+color: white;
+padding: 30px 0px 30px 0px;
+text-decoration: none;
+font-family: "Montserrat", sans-serif;
+backdrop-filter: blur(10px);
+font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin-right: clamp(48px, 7vw, 104px); 
+  display: block;
+  width: 100%;
+}
+.logo2 span { color: var(--roxo); }
+
+
+.rodape {
+  background: var(--menu-fundo);
+  border-top: 1px solid rgba(168, 85, 247, 0.45);
+
+  color: var(--texto-suave);
+  text-align: center;
+  padding: 1.50rem;
+  font-size: 0.875rem;
+}
+
+
+
+ 
+
+
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
+  .links {
+    gap: 1rem;
+  }
+
+/* ---------- Ajustes gerais ---------- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;            /* evita rolagem lateral no celular */
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Imagem que usa a classe .logo: desfaz a margem que estoura a tela */
+img.logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Botão do HTML que não tem estilo nem JavaScript: fica escondido */
+.patmovel { display: none; }
+
+    @media (max-width: 900px){
+  .topo,
+  .menu { position: static !important; }
+
+  .menu {
+    display: flex !important;
+    flex-wrap: wrap !important;          /* logo em cima, links embaixo */
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    padding: 12px 10px 8px !important;
+    row-gap: 6px !important;
+  }
+
+  .menu .logo {
+    flex: 0 0 100% !important;           /* logo sozinho na primeira linha */
+    width: 100% !important;
+    margin: 0 !important;                /* desfaz a margem que empurrava os links */
+    text-align: center !important;
+    font-size: 24px !important;
+  }
+
+  .links {
+    flex: 0 0 100% !important;           /* links na segunda linha */
+    flex-wrap: nowrap !important;        /* os 5 sempre lado a lado */
+    justify-content: center !important;
+    gap: clamp(6px, 2.6vw, 16px) !important;
+    padding: 0 !important;
+  }
+
+  .links li { flex: 0 0 auto !important; }
+
+  .links a {
+    font-size: clamp(10px, 3.2vw, 14px) !important;   /* encolhe conforme a tela */
+    padding: 6px 0 8px !important;
+    white-space: nowrap !important;
+  }
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .secao { padding: 48px 16px; }
+
+  h2 {
+    font-size: clamp(24px, 7.5vw, 30px);
+    margin-bottom: 28px;
+  }
+  h2::after {
+    width: 56px;
+    height: 3px;
+    margin-top: 10px;
+  }
+
+  .texto {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .destaque {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .rodape {
+    padding: 1.25rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Celulares muito pequenos ---------- */
+@media (max-width: 360px) {
+  .links { gap: 2px 14px; }
+  .links a { font-size: 14px; }
+  .texto { font-size: 16px; }
+  .destaque { font-size: 17px; }
+} 
+

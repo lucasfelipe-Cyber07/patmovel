@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localização | Patmovel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="Localização.css">
+</head>
+<body>
+
+  <header class="topo">
+    <nav class="menu" aria-label="Navegação principal">
+
+      <a href="home.html" class="logo" aria-label="Patmovel – página inicial"><span>PAT</span>MOVEL</a>
+      <ul class="links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="Localização.html" class="ativo" aria-current="page">Localização</a></li>
+       <li><a href="compras.html">Compras</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="termos.html">Termos</a></li>
+      </ul>
+    </nav>
+    <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+    new window.VLibras.Widget(
+        'https://vlibras.gov.br/app'
+    );
+</script>
+  </header>
+
+  <main class="principal">
+
+    <section class="intro">
+      <h1>Encontre uma Patmovel perto de você</h1>
+      <p>Escolha um ponto na lista para ver o endereço no mapa e traçar a rota.</p>
+    </section>
+
+    <section class="conteudo">
+
+      <div class="lista" role="list" aria-label="Pontos de atendimento">
+
+        <button type="button" class="local selecionado" role="listitem" aria-pressed="true"
+                data-endereco="Rua Major Walter Carlson - Jardim São Jorge, São Paulo - SP, 05565-210" São Paulo>
+          <h2>Praça da Gêmeas</h2>
+          <p>Praça da Gêmeas</p>
+          <small>Todos os dias, 8h às 22h</small>
+        </button>
+
+        <button type="button" class="local" role="listitem" aria-pressed="false"
+                data-endereco="R. Vaticano - Jardim Joao XXIII, São Paulo - SP, 05569-120">
+          <h2>Amaralina</h2>
+          <p> Jardim Joao XXIII</p>
+          <small>Todos os dias, 8h às 22h</small>
+        </button>
+
+        <button type="button" class="local" role="listitem" aria-pressed="false"
+                data-endereco="R. Joaquim Pires Cerveira - Jardim Arpoador, São Paulo - SP, 05563-090">
+          <h2>Jardim Arpoador</h2>
+          <p>R. Joaquim Pires Cerveira </p>
+          <small>Segunda a sábado, 8h às 22h</small>
+        </button>
+
+<button type="button" class="local" role="listitem" aria-pressed="false"
+                data-endereco="R. Érico Veríssimo - Jardim Cambara, São Paulo - SP, 05560-000">
+          <h2>Jardim Cambara</h2>
+          <p>"R. Érico Veríssimo</p>
+          <small>Segunda a sábado, 8h às 22h</small>
+        </button>
+
+<button type="button" class="local" role="listitem" aria-pressed="false"
+                data-endereco="Av. Eng Heitor Antônio eiras Garcia 4491">
+          <h2>Ponto final do Rosa Maria</h2>
+          <p>"Av. Eng Heitor Antônio eiras Garcia</p>
+          <small>Segunda a sábado, 8h às 22h</small>
+        </button>
+
+
+
+
+      </div>
+
+      <div class="mapa">
+        <iframe id="mapa" title="Mapa do ponto selecionado" loading="lazy"
+                src="https://www.google.com/maps?q=Av.+Paulista,+1578,+São+Paulo&output=embed"></iframe>
+
+        <div class="mapa-rodape">
+          <p id="endereco-atual">Av. Paulista, 1578, São Paulo</p>
+          <a id="rota" class="botao" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=Av.+Paulista,+1578,+São+Paulo">
+            Como chegar
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 PatMovel. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    var botoes = document.querySelectorAll(".local");
+
+    function mostrarMapa(endereco) {
+      var codificado = encodeURIComponent(endereco);
+
+      document.getElementById("mapa").src =
+        "https://www.google.com/maps?q=" + codificado + "&output=embed";
+
+      document.getElementById("rota").href =
+        "https://www.google.com/maps/dir/?api=1&destination=" + codificado;
+
+      document.getElementById("endereco-atual").textContent = endereco;
+    }
+
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        botoes.forEach(function (b) {
+          b.classList.remove("selecionado");
+          b.setAttribute("aria-pressed", "false");
+        });
+        botao.classList.add("selecionado");
+        botao.setAttribute("aria-pressed", "true");
+        mostrarMapa(botao.dataset.endereco);
+      });
+    });
+  </script>
+
+</body>
+</html>

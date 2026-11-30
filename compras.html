@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compras | PatMovel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="compras.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html"><span>PAT</span>MOVEL</a>
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="Localização.html">Localização</a></li>
+      <li><a href="compras.html" class="ativo" aria-current="page">Compras</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="termos.html">Termos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Escolha seu plano</h1>
+  <p>Do passeio rápido ao plano mensal. Selecione o período e finalize a reserva.</p>
+</section>
+
+<main class="conteudo">
+  <div>
+    <section class="grupo">
+      <h2>Por tempo de uso</h2>
+      <div id="lista-tempo"></div>
+    </section>
+    <section class="grupo">
+      <h2>Diária e planos</h2>
+      <div id="lista-planos"></div>
+    </section>
+  </div>
+
+  <aside class="resumo" aria-live="polite">
+    <h3>Resumo da reserva</h3>
+    <div class="linha"><span>Plano</span><b id="r-plano"></b></div>
+    <div class="linha"><span>Valor unitário</span><b id="r-unit"></b></div>
+    <div class="linha">
+      <span>Patinetes</span>
+      <div class="qtd">
+        <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+        <b id="r-qtd">1</b>
+        <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+      </div>
+    </div>
+    <div class="linha total"><span>Total</span><b id="r-total"></b></div>
+    <label class="termos">
+      <input type="checkbox" id="aceite">
+      <span>Li e concordo com os <a href="termos.html">Termos de uso</a>.</span>
+    </label>
+    <button type="button" class="reservar" id="reservar" disabled>Reservar pelo WhatsApp</button>
+    <p class="aviso">Você será levado ao WhatsApp da PatMovel para confirmar a reserva e o pagamento.</p>
+  </aside>
+</main>
+
+
+  <footer class="rodape">
+    <p>&copy; 2026 PatMovel. Todos os direitos reservados.</p>
+  </footer>
+
+
+
+
+<script>
+  // Edite aqui os planos e o número do WhatsApp (com DDI + DDD, só números)
+  const WHATSAPP = "5511999999999";
+  const tempo = [
+    { nome: "15 minutos", preco: 17.50 },
+    { nome: "30 minutos", preco: 27.50 },
+    { nome: "1 hora",     preco: 51.50 },
+    { nome: "2 horas",    preco: 99.50 }
+  ];
+  const planos = [
+    { nome: "Diária", preco: 155.00 }
+    // Adicione aqui os outros planos (semanal, mensal...)
+  ];
+
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const $ = id => document.getElementById(id);
+  let atual = tempo[2], qtd = 1;
+
+  function desenhar(lista, destino) {
+    lista.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "plano";
+      b.innerHTML = `<span>${p.nome}</span><span class="preco">${brl(p.preco)}</span>`;
+      b.onclick = () => { atual = p; atualizar(); };
+      b._plano = p;
+      $(destino).appendChild(b);
+    });
+  }
+
+  function atualizar() {
+    document.querySelectorAll(".plano").forEach(b =>
+      b.setAttribute("aria-pressed", b._plano === atual));
+    $("r-plano").textContent = atual.nome;
+    $("r-unit").textContent = brl(atual.preco);
+    $("r-qtd").textContent = qtd;
+    $("r-total").textContent = brl(atual.preco * qtd);
+  }
+
+  $("menos").onclick = () => { if (qtd > 1) { qtd--; atualizar(); } };
+  $("mais").onclick  = () => { if (qtd < 10) { qtd++; atualizar(); } };
+  $("aceite").onchange = e => { $("reservar").disabled = !e.target.checked; };
+  $("reservar").onclick = () => {
+    const msg = `Olá! Quero reservar ${qtd} patinete(s) - plano ${atual.nome} - total ${brl(atual.preco * qtd)}.`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  };
+
+  desenhar(tempo, "lista-tempo");
+  desenhar(planos, "lista-planos");
+  atualizar();
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+
+
+
+header{
+   width: 100%;
+   font-family:"Montserrat", sans-serif; ;
+}
+
+:root {
+  --fundo: #0d0620;          
+  --fundo-card: #1a0b3b;     
+  --roxo-menu: #6a1b9a;      
+  --roxo-neon: #b44cff;      
+  --lilas: #d9a8ff;
+  --texto: #f3e9ff;
+  --texto-suave: #bfa8de;
+  --borda: #3d2270;
+  --roxo: #a855f7;
+  --rosa: #d946ef;
+  --lilas: #e9d5ff;''
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(180, 76, 255, 0.25), transparent 45%),
+    var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--lilas);
+}
+
+.topo {
+  background: var(--roxo-menu);
+  box-shadow: 0 2px 14px rgba(180, 76, 255, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 72px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  background: rgba(20, 5, 45, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 4px 24px rgba(168, 85, 247, 0.25);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+
+.logo { 
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: #fff;
+  margin-right: clamp(48px, 7vw, 104px); 
+  display: block;
+  width: 100%;
+  
+}
+.logo span { color: rgba(217, 70, 239, .7); } 
+.logo img { 
+  height: 44px; display: block; 
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  white-space: nowrap;
+  position: relative;
+  padding: 8px 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .25s, text-shadow .25s;
+  color: white;
+}
+
+
+.links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--roxo), var(--rosa));
+  box-shadow: 0 0 8px var(--rosa);
+  transition: width .25s;
+}
+.links a:not(.btn):hover,
+.links a.ativo {
+  color: var(--lilas);
+  text-shadow: 0 0 10px rgba(217, 70, 239, .7);
+}
+.links a:not(.btn):hover::after,
+.links a.ativo::after { width: 100%; }
+
+.links a:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.marca {
+  font-style: italic;
+  color: var(--roxo-neon);
+  text-shadow: 0 0 18px rgba(180, 76, 255, 0.8);
+}
+
+.marca strong {
+  color: #fff;
+  font-weight: 800;
+}
+
+.intro p {
+  color: var(--texto-suave);
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 0 28px rgba(180, 76, 255, 0.25);
+}
+
+.formulario label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulario textarea {
+  resize: vertical;
+}
+
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+  color: #7d6a9e;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--roxo-neon);
+  box-shadow: 0 0 0 3px rgba(180, 76, 255, 0.35);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formulario button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(90deg, var(--roxo-menu), var(--roxo-neon));
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(180, 76, 255, 0.6);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.formulario button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(180, 76, 255, 0.9);
+}
+
+.formulario button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.card {
+  background: var(--fundo-card);
+  border-left: 4px solid var(--roxo-neon);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.card p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.rodape {
+ border-top:1px solid var(--borda);background:var(--barra);text-align:center;padding:28px 16px;color:var(--suave);font-size:.85rem
+}
+
+/* ---------- Tablet: formulário e canais um embaixo do outro ---------- */
+@media (max-width: 900px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    gap: 24px;
+    padding: 16px 20px 48px;
+  }
+}
+
+/* ---------- Menu no celular ---------- */
+@media (max-width: 768px) {
+  .topo,
+  .menu { position: static; }    /* não fica fixo, economiza espaço na tela */
+
+  .menu {
+    flex-wrap: wrap;             /* permite o menu ocupar duas linhas */
+    justify-content: center;
+    height: auto;                /* desfaz a altura fixa de 72px */
+    padding: 12px 16px 8px;
+    row-gap: 4px;
+  }
+
+  .logo {
+    flex: 0 0 100%;              /* logo sozinho na primeira linha */
+    width: 100%;
+    margin-right: 0;             /* desfaz a margem grande */
+    text-align: center;
+    font-size: 20px;
+  }
+
+  .links {
+    flex: 0 0 100%;              /* links na segunda linha */
+    flex-wrap: wrap;             /* se faltar espaço, quebram de linha */
+    justify-content: center;
+    gap: 2px 18px;
+  }
+
+  .links a {
+    font-size: 15px;
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    flex-wrap: wrap !important;          /* logo em cima, links embaixo */
+    justify-content: center !important;
+    height: auto !important;
+    padding: 12px 10px 8px !important;
+    row-gap: 6px !important;
+  }
+
+  .menu .logo {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+    font-size: 24px !important;
+  }
+
+  .links {
+    flex: 0 0 100% !important;
+    flex-wrap: nowrap !important;        /* os 5 links na mesma linha */
+    justify-content: center !important;
+    gap: clamp(6px, 2.6vw, 16px) !important;
+  }
+
+  .links li { flex: 0 0 auto !important; }
+
+  .links a {
+    font-size: clamp(10px, 3.2vw, 14px) !important;   /* encolhe conforme a tela */
+    padding: 6px 0 8px !important;
+    white-space: nowrap !important;
+  }
+  .formulario button {
+    min-height: 48px;            /* área de toque confortável */
+  }
+
+  .card p,
+  .card a {
+    overflow-wrap: anywhere;     /* e-mails longos não estouram o card */
+  }
+}
+
+/* ---------- Celulares muito pequenos ---------- */
+@media (max-width: 360px) {
+  .links { gap: 2px 14px; }
+  .links a { font-size: 14px; }
+  .formulario { padding: 18px 14px; }
+}

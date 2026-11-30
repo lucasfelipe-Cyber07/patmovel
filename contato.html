@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | Patmovel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="contato.css">
+</head>
+<body>
+
+
+  <nav class="menu" aria-label="Menu principal">
+
+  <a href="home.html" class="logo"><span>PAT</span>MOVEL</a>
+
+  <ul class="links" id="links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="Localização.html">Localização</a></li>
+    <li><a href="compras.html">Compras</a></li>
+    <li><a href="contato.html" class="ativo" aria-current="page">Contato</a></li>
+    <li><a href="termos.html">Termos</a></li>
+  </ul>
+</nav>
+  
+
+ 
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+    new window.VLibras.Widget(
+        'https://vlibras.gov.br/app'
+    )
+</script>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Fale com a <span class="marca">Pat<strong>movel</strong></span></h1>
+      <p>Dúvidas sobre aluguel, preços ou onde encontrar um patinete? Envie sua mensagem e respondemos o mais rápido possível.</p>
+    </section>
+
+    <section class="conteudo">
+
+      <form class="formulario" action="mailto:contato@patmovel.com.br" method="post" enctype="text/plain">
+        <h2>Envie uma mensagem</h2>
+
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+
+        <div class="linha">
+          <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="Patmovel.oficial@gmail.com" required>
+          </div>
+          <div>
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-2026">
+          </div>
+        </div>
+
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto" required>
+          <option value="" disabled selected>Escolha um assunto</option>
+          <option>Dúvida sobre aluguel</option>
+          <option>Preços e planos</option>
+          <option>Problema com um patinete</option>
+          <option>Sugestão</option>
+          <option>Outro</option>
+        </select>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui sua mensagem" required></textarea>
+
+        <button type="submit">Enviar mensagem</button>
+      </form>
+
+      <aside class="info">
+        <h2>Outros canais</h2>
+
+        <div class="card">
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/551199999-2026">(11) 99999-2026</a></p>
+        </div>
+
+        <div class="card">
+          <h3>E-mail</h3>
+          <p><a href="mailto:contato@patmovel.com.br">Patmovel.oficial@gmail.com</a></p>
+        </div>
+
+        <div class="card">
+          <h3>Atendimento</h3>
+          <p>Segunda a sexta, das 8h às 18h<br>Sábado, das 9h às 13h</p>
+        </div>
+
+        <div class="card">
+          <h3>SIga nós no Instagram</h3>
+          <p>
+            <a href="https://www.instagram.com/patmovel" target="_blank" rel="noopener noreferrer">Instagram</a><br>
+            
+          </p>
+        </div>
+        <div class="card">
+          <h3>Endereço</h3>
+          <p><br>Jardim São Jorge, São Paulo/SP</p>
+        </div>
+
+        
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Patmovel. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

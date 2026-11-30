@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patinetes</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  
+  <header class="topo">
+     <nav class="menu" aria-label="Menu principal">
+
+  <a href="#inicio" class="logo"><span>PAT</span>MOVEL</a>
+     
+  <button class="patmovel" aria-label="Abrir menu" aria-expanded="false" aria-controls="links">
+    <span></span><span></span><span></span>
+  </button>
+   
+
+  <ul class="links" id="links">
+    <li><a href="index.html" >Início</a></li>
+    <li><a href="Localização.html">Localização</a></li>
+   <li><a href="compras.html">Compras</a></li>
+    <li><a href="contato.html">Contato</a></li>
+    <li><a href="termos.html">Termos</a></li>
+   
+  </ul>
+</nav>
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+    new window.VLibras.Widget(
+        'https://vlibras.gov.br/app'
+    );
+</script>
+  </header>
+
+   <main>
+     <img src="./patmovel.jpeg" alt="logo patmovel" class="logo">
+     <section class="secao" id="sobre">
+  <div class="container">
+    <h2>Sobre a Patmovel</h2>
+    <p class="texto">A Patmovel nasceu da observação da rotina dos moradores do bairro e da necessidade de uma mobilidade mais prática, acessível e sustentável.</p>
+    <p class="texto">Oferecemos patinetes elétricos para pequenos deslocamentos, pensados especialmente para a rotina das famílias. Unimos tecnologia, conforto e praticidade para dar mais liberdade aos seus trajetos.</p>
+  </div>
+</section>
+
+    <section class="secao alt" id="missao">
+  <div class="container">
+    <h2>Nossa missão</h2>
+    <p class="destaque"> Nossa missão é oferecer uma alternativa de transporte rápida, acessível e sustentável, facilitando a mobilidade das pessoas nos bairros e periferias. Queremos proporcionar mais praticidade, autonomia e liberdade no dia a dia, conectando pessoas e lugares por meio da mobilidade elétrica. </p>
+      
+    
+
+  <footer class="rodape"><p>&copy; 2026 Patmovel. Todos os direitos reservados.</p>
+</footer>
+</div>
+
+
+
+
+</body>
+</html>
